@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 1 · La Dirección de los Recursos Humanos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #F5F0E6;
+  --bg-2: #ECE4D3;
+  --ink: #0B1F33;
+  --ink-soft: #2A3B4F;
+  --muted: #6B7B8C;
+  --lime: #C8F751;
+  --lime-deep: #A8D636;
+  --coral: #E8542B;
+  --azure: #2E6FB8;
+  --plum: #3A2E5F;
+  --paper: #FFFCF5;
+  --line: rgba(11,31,51,0.12);
+  --line-strong: rgba(11,31,51,0.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:hidden;
+  font-feature-settings: "ss01","ss02";
+}
+
+/* === GRAIN OVERLAY === */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1000;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity:0.06;
+  mix-blend-mode:multiply;
+}
+
+/* === TYPOGRAPHY === */
+.display{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-variation-settings:"opsz" 144, "SOFT" 80;
+  line-height:0.92;
+  letter-spacing:-0.025em;
+}
+.mono{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase}
+.italic{font-style:italic;font-family:'Fraunces',serif;font-weight:300}
+
+/* === HERO === */
+.hero{
+  min-height:100vh;
+  padding:3rem 5vw 4rem;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(200,247,81,0.25), transparent 50%),
+    radial-gradient(ellipse at 10% 90%, rgba(232,84,43,0.10), transparent 50%),
+    var(--bg);
+  overflow:hidden;
+}
+
+.hero-nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:5;
+  position:relative;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+  font-weight:700;
+  font-size:0.85rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+}
+.brand-dot{
+  width:12px;height:12px;background:var(--coral);border-radius:50%;
+}
+.tag-pill{
+  border:1px solid var(--ink);
+  padding:0.4rem 0.9rem;
+  border-radius:100px;
+  font-size:0.72rem;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  background:var(--paper);
+}
+
+.hero-content{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:4rem 0;
+  position:relative;
+  z-index:5;
+}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--coral);
+  margin-bottom:2rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.hero-eyebrow::before{
+  content:"";
+  width:60px;height:1px;background:var(--coral);
+}
+.hero-title{
+  font-size:clamp(3rem, 9.5vw, 9rem);
+  margin-bottom:2.5rem;
+  max-width:1400px;
+}
+.hero-title em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--coral);
+}
+.hero-sub{
+  font-size:clamp(1rem,1.4vw,1.25rem);
+  max-width:600px;
+  color:var(--ink-soft);
+  margin-bottom:3rem;
+}
+
+.hero-meta{
+  display:flex;
+  gap:3rem;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  border-top:1px solid var(--line-strong);
+  padding-top:2rem;
+}
+.meta-block{
+  display:flex;
+  flex-direction:column;
+  gap:0.3rem;
+}
+.meta-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.meta-value{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-weight:400;
+}
+
+/* big floating numeral */
+.hero-glyph{
+  position:absolute;
+  right:-2vw;
+  bottom:-8vw;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:200;
+  font-size:42vw;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(11,31,51,0.10);
+  z-index:1;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* === SECTION SCAFFOLD === */
+section{
+  padding:6rem 5vw;
+  position:relative;
+}
+.section-head{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:2rem;
+  align-items:end;
+  margin-bottom:4rem;
+  border-bottom:1px solid var(--line);
+  padding-bottom:1.5rem;
+}
+.section-num{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:5rem;
+  line-height:0.9;
+  color:var(--coral);
+}
+.section-title{
+  font-family:'Fraunces',serif;
+  font-weight:400;
+  font-size:clamp(1.8rem,3.5vw,3rem);
+  letter-spacing:-0.02em;
+  line-height:1.05;
+}
+.section-kicker{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:block;
+  margin-bottom:0.5rem;
+}
+
+p{font-size:1.02rem;line-height:1.65;color:var(--ink-soft);max-width:65ch}
+.lead{font-size:1.25rem;line-height:1.5;color:var(--ink);max-width:55ch;font-weight:500}
+
+/* === ROADMAP === */
+.roadmap{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:0.6rem;
+  margin-top:2rem;
+}
+.road-step{
+  padding:1.5rem 1rem;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:6px;
+  position:relative;
+  transition:all 0.3s;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+}
+.road-step.active{
+  background:var(--ink);
+  color:var(--paper);
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px -10px rgba(11,31,51,0.25);
+}
+.road-step.active .road-num{color:var(--lime)}
+.road-step.active .road-status{color:var(--lime)}
+.road-num{
+  font-family:'Fraunces',serif;
+  font-size:2.4rem;
+  font-weight:300;
+  color:var(--coral);
+  margin-bottom:1rem;
+  line-height:1;
+}
+.road-title{
+  font-weight:700;
+  font-size:0.85rem;
+  margin-bottom:0.4rem;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+}
+.road-desc{
+  font-size:0.75rem;
+  color:var(--muted);
+  margin-top:auto;
+  line-height:1.4;
+}
+.road-step.active .road-desc{color:rgba(245,240,230,0.7)}
+.road-status{
+  position:absolute;
+  top:1rem;right:1rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* === SCALE LADDER (individuos → empresa) === */
+.scale-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+  position:relative;
+  margin-top:2rem;
+}
+.scale-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:2rem 1.5rem;
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+  min-height:280px;
+  display:flex;
+  flex-direction:column;
+}
+.scale-card:nth-child(1){background:#FFF8E7}
+.scale-card:nth-child(2){background:#F0EAFB}
+.scale-card:nth-child(3){background:#E8F4F8}
+.scale-card:nth-child(4){background:var(--ink);color:var(--paper)}
+.scale-card:nth-child(4) .scale-desc{color:rgba(245,240,230,0.75)}
+.scale-card:nth-child(4) .scale-icon{stroke:var(--lime)}
+.scale-icon-wrap{
+  margin-bottom:1.5rem;
+}
+.scale-icon{
+  width:42px;height:42px;
+  stroke:var(--ink);
+  fill:none;
+  stroke-width:1.5;
+}
+.scale-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:0.5rem;
+}
+.scale-card:nth-child(4) .scale-label{color:var(--lime)}
+.scale-title{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;
+  font-weight:400;
+  margin-bottom:1rem;
+  letter-spacing:-0.02em;
+}
+.scale-desc{
+  font-size:0.9rem;
+  color:var(--ink-soft);
+  line-height:1.5;
+  margin-top:auto;
+}
+.scale-arrow{
+  position:absolute;
+  top:50%;right:-12px;
+  transform:translateY(-50%);
+  font-size:1.4rem;
+  color:var(--coral);
+  font-weight:200;
+  z-index:2;
+  background:var(--bg);
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+}
+
+/* === CONFLICT BANNER === */
+.conflict-banner{
+  margin-top:5rem;
+  padding:3rem;
+  background:linear-gradient(120deg,#FFE6DC,#FFD4C4);
+  border-radius:12px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:2.5rem;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  border-left:6px solid var(--coral);
+}
+.conflict-icon{
+  font-family:'Fraunces',serif;
+  font-size:5rem;
+  font-weight:300;
+  font-style:italic;
+  color:var(--coral);
+  line-height:1;
+}
+.conflict-text h3{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-weight:500;
+  margin-bottom:0.8rem;
+  letter-spacing:-0.01em;
+}
+.conflict-tags{
+  display:flex;
+  gap:0.6rem;
+  flex-wrap:wrap;
+  margin-top:1rem;
+}
+.conflict-tag{
+  background:var(--paper);
+  border:1px solid var(--coral);
+  padding:0.4rem 0.9rem;
+  border-radius:100px;
+  font-size:0.8rem;
+  font-weight:600;
+  color:var(--coral);
+}
+
+/* === NEXO SECTION === */
+.nexo-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:0;
+  align-items:center;
+  margin:3rem 0;
+}
+.nexo-side{
+  padding:2.5rem;
+  border:1px solid var(--line);
+  background:var(--paper);
+  text-align:center;
+  border-radius:8px;
+}
+.nexo-side h4{
+  font-family:'Fraunces',serif;
+  font-size:1.5rem;
+  font-weight:500;
+  margin-bottom:0.5rem;
+}
+.nexo-side p{
+  font-size:0.9rem;
+  color:var(--muted);
+  margin:0 auto;
+}
+.nexo-center{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.nexo-bubble{
+  width:160px;height:160px;
+  background:var(--lime);
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:1rem;
+  letter-spacing:-0.01em;
+  z-index:2;
+  border:3px solid var(--ink);
+  padding:1rem;
+  box-shadow:0 10px 30px -8px rgba(168,214,54,0.5);
+}
+.nexo-line{
+  position:absolute;
+  height:2px;
+  background:var(--ink);
+  top:50%;
+  z-index:1;
+}
+.nexo-line.left{left:-10%;width:60%}
+.nexo-line.right{right:-10%;width:60%}
+
+/* === TABLE === */
+.demand-table{
+  margin-top:2rem;
+  background:var(--paper);
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.demand-table table{
+  width:100%;
+  border-collapse:collapse;
+}
+.demand-table th{
+  background:var(--ink);
+  color:var(--paper);
+  padding:1rem 1.5rem;
+  text-align:left;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;
+  font-weight:600;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+}
+.demand-table th:not(:first-child){text-align:center;width:120px}
+.demand-table td{
+  padding:0.85rem 1.5rem;
+  border-bottom:1px solid var(--line);
+  font-size:0.92rem;
+}
+.demand-table td:not(:first-child){text-align:center;font-family:'JetBrains Mono',monospace;font-weight:500}
+.demand-table tr:last-child td{border-bottom:none}
+.demand-table tr:hover{background:var(--bg-2)}
+.cell-na{color:var(--muted);font-style:italic}
+.cell-grow{color:var(--lime-deep);font-weight:700}
+.cell-fall{color:var(--coral);font-weight:700}
+
+/* === WORKERS COMPARISON === */
+.workers-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  margin-top:2rem;
+}
+.worker-card{
+  padding:2.5rem;
+  border-radius:10px;
+  position:relative;
+}
+.worker-card.passive{
+  background:var(--bg-2);
+  border:1px solid var(--line-strong);
+}
+.worker-card.active{
+  background:var(--ink);
+  color:var(--paper);
+}
+.worker-card.active .worker-label{color:var(--lime)}
+.worker-period{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:0.5rem;
+}
+.worker-card.active .worker-period{color:rgba(245,240,230,0.5)}
+.worker-title{
+  font-family:'Fraunces',serif;
+  font-size:2rem;
+  font-weight:400;
+  margin-bottom:1.5rem;
+  line-height:1.1;
+}
+.worker-list{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.worker-list li{
+  display:flex;
+  gap:0.8rem;
+  font-size:0.95rem;
+  line-height:1.4;
+}
+.worker-list li::before{
+  content:"→";
+  color:var(--coral);
+  font-weight:700;
+  flex-shrink:0;
+}
+.worker-card.active .worker-list li::before{color:var(--lime)}
+.worker-label{
+  position:absolute;
+  top:1.5rem;right:1.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* === 20% TIME BLOCK === */
+.twenty-block{
+  background:linear-gradient(135deg,#fff,#FFFCF5);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:4rem;
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:3rem;
+  align-items:center;
+  margin-top:3rem;
+  position:relative;
+  overflow:hidden;
+}
+.twenty-q{
+  font-family:'Fraunces',serif;
+  font-size:2rem;
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:-0.02em;
+  margin-bottom:1.5rem;
+}
+.twenty-q em{color:var(--coral);font-style:italic;font-weight:300}
+.twenty-answer p{font-size:1rem;margin-bottom:1rem}
+.twenty-badge{
+  font-family:'Fraunces',serif;
+  font-size:6rem;
+  font-weight:400;
+  text-align:center;
+  background:linear-gradient(135deg,#4285F4 0%,#EA4335 25%,#FBBC04 50%,#34A853 75%,#4285F4 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:-0.03em;
+}
+.twenty-badge-sub{
+  text-align:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:-0.5rem;
+}
+
+/* === RETOS (3 challenges) === */
+.retos-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.reto-card{
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+}
+.reto-head{
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+}
+.reto-card:nth-child(1) .reto-head{background:linear-gradient(135deg,#0B1F33,#2E6FB8);color:var(--paper)}
+.reto-card:nth-child(2) .reto-head{background:linear-gradient(135deg,#3A2E5F,#7B4FB5);color:var(--paper)}
+.reto-card:nth-child(3) .reto-head{background:linear-gradient(135deg,#E8542B,#F8B500);color:var(--paper)}
+.reto-num{
+  font-family:'Fraunces',serif;
+  font-size:5rem;
+  font-weight:300;
+  line-height:1;
+  opacity:0.3;
+  position:absolute;
+  top:0.5rem;right:1.5rem;
+}
+.reto-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  opacity:0.7;
+  margin-bottom:0.5rem;
+  position:relative;z-index:2;
+}
+.reto-title{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;
+  font-weight:500;
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  position:relative;z-index:2;
+}
+.reto-body{
+  padding:1.8rem 2rem;
+  flex:1;
+}
+.reto-body ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.reto-body li{
+  display:flex;
+  gap:0.7rem;
+  font-size:0.92rem;
+  align-items:flex-start;
+  color:var(--ink-soft);
+}
+.reto-body li::before{
+  content:"";
+  width:6px;height:6px;
+  background:var(--coral);
+  border-radius:50%;
+  margin-top:0.55rem;
+  flex-shrink:0;
+}
+.fuente{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:1.5rem;
+  text-align:right;
+}
+
+/* === CONDICIONANTES DIAGRAM === */
+.cond-wrap{
+  margin-top:2rem;
+  background:var(--paper);
+  border-radius:14px;
+  padding:3rem;
+  border:1px solid var(--line);
+}
+.cond-svg{width:100%;max-width:900px;margin:0 auto;display:block}
+
+/* === STRATEGIC PROCESS === */
+.process-flow{
+  display:flex;
+  flex-direction:column;
+  gap:0.6rem;
+  margin-top:2rem;
+}
+.process-step{
+  display:grid;
+  grid-template-columns:80px 1fr 2fr;
+  gap:2rem;
+  padding:1.5rem 2rem;
+  background:var(--paper);
+  border-radius:10px;
+  border:1px solid var(--line);
+  align-items:center;
+  transition:all 0.3s;
+  border-left:4px solid var(--lime);
+}
+.process-step:hover{transform:translateX(8px);box-shadow:0 10px 30px -10px rgba(11,31,51,0.15)}
+.process-step:nth-child(odd){border-left-color:var(--coral)}
+.process-step:nth-child(even){border-left-color:var(--azure)}
+.process-num{
+  font-family:'Fraunces',serif;
+  font-size:3rem;
+  font-style:italic;
+  font-weight:300;
+  color:var(--coral);
+  line-height:1;
+}
+.process-name{
+  font-family:'Fraunces',serif;
+  font-size:1.3rem;
+  font-weight:500;
+  letter-spacing:-0.01em;
+}
+.process-detail{color:var(--ink-soft);font-size:0.92rem}
+
+/* === MACRO/MICRO === */
+.env-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  margin-top:2rem;
+}
+.env-card{
+  background:var(--paper);
+  border-radius:12px;
+  padding:2.5rem;
+  border:1px solid var(--line);
+}
+.env-card h3{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-weight:500;
+  margin-bottom:0.3rem;
+}
+.env-card .env-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:1.5rem;
+}
+.dim-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0.8rem;
+  margin-bottom:1.5rem;
+}
+.dim-chip{
+  padding:0.8rem 1rem;
+  background:var(--bg-2);
+  border-radius:8px;
+  font-size:0.88rem;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+}
+.dim-chip::before{
+  content:"";
+  width:8px;height:8px;
+  background:var(--lime-deep);
+  border-radius:50%;
+}
+.env-card:nth-child(2) .dim-chip::before{background:var(--coral)}
+.env-q{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:1.05rem;
+  font-weight:300;
+  line-height:1.4;
+  color:var(--ink);
+  padding:1rem;
+  background:var(--bg);
+  border-left:3px solid var(--coral);
+  border-radius:0 6px 6px 0;
+  margin-top:1rem;
+}
+
+/* === MODELOS === */
+.models-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.model-card{
+  padding:2rem;
+  border-radius:12px;
+  position:relative;
+  overflow:hidden;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+}
+.model-card:nth-child(1){background:#FFF1E5;border:1px solid #F8B68B}
+.model-card:nth-child(2){background:#E8F0FB;border:1px solid #9CC2F0}
+.model-card:nth-child(3){background:#EFE8FB;border:1px solid #B399E0}
+.model-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  margin-bottom:0.8rem;
+  font-weight:600;
+}
+.model-card:nth-child(1) .model-tag{color:#C7470F}
+.model-card:nth-child(2) .model-tag{color:#1E4E8C}
+.model-card:nth-child(3) .model-tag{color:#5C3FA0}
+.model-name{
+  font-family:'Fraunces',serif;
+  font-size:1.5rem;
+  font-weight:500;
+  letter-spacing:-0.02em;
+  margin-bottom:1rem;
+  line-height:1.1;
+}
+.model-strat{
+  font-size:0.95rem;
+  color:var(--ink-soft);
+  margin-top:auto;
+}
+.model-big{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  font-size:4rem;
+  line-height:1;
+  margin-bottom:0.5rem;
+  opacity:0.6;
+}
+.model-card:nth-child(1) .model-big{color:#E8542B}
+.model-card:nth-child(2) .model-big{color:#2E6FB8}
+.model-card:nth-child(3) .model-big{color:#7B4FB5}
+
+/* === UNIVERSALIST === */
+.univ-banner{
+  margin-top:3rem;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:14px;
+  padding:3rem;
+  position:relative;
+  overflow:hidden;
+}
+.univ-banner::before{
+  content:"UNIVERSALISTA";
+  position:absolute;
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  font-style:italic;
+  font-size:15rem;
+  line-height:1;
+  right:-3rem;bottom:-4rem;
+  color:rgba(200,247,81,0.07);
+  pointer-events:none;
+  letter-spacing:-0.05em;
+}
+.univ-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:2rem;
+  position:relative;z-index:2;
+}
+.univ-title{
+  font-family:'Fraunces',serif;
+  font-size:2rem;
+  font-weight:500;
+  letter-spacing:-0.02em;
+}
+.univ-sub{color:var(--lime);font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase}
+.univ-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+  position:relative;z-index:2;
+}
+.univ-item{
+  background:rgba(245,240,230,0.05);
+  border:1px solid rgba(245,240,230,0.15);
+  border-radius:8px;
+  padding:1.5rem;
+  backdrop-filter:blur(5px);
+}
+.univ-item-num{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-style:italic;
+  color:var(--lime);
+  margin-bottom:0.4rem;
+}
+.univ-item-text{font-size:0.92rem;line-height:1.45;color:rgba(245,240,230,0.85)}
+
+/* === LEPAK SNELL MATRIX === */
+.lepak-wrap{
+  margin-top:2rem;
+  background:var(--paper);
+  border-radius:14px;
+  padding:3rem;
+  border:1px solid var(--line);
+}
+.lepak-head{
+  margin-bottom:2rem;
+}
+.lepak-head h3{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;
+  font-weight:500;
+  letter-spacing:-0.02em;
+}
+.lepak-head .lepak-author{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:300;
+  color:var(--muted);
+  font-size:1rem;
+  margin-top:0.3rem;
+}
+.matrix-container{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:1rem;
+}
+.matrix-y-label{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+}
+.matrix{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto auto;
+  gap:0.6rem;
+}
+.matrix-corner{}
+.matrix-axis{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+  padding:0.5rem;
+  font-weight:600;
+}
+.matrix-cell{
+  padding:1.5rem;
+  border-radius:8px;
+  min-height:180px;
+}
+.matrix-cell.q1{background:#D4E8C0}
+.matrix-cell.q2{background:#B5DD8F}
+.matrix-cell.q3{background:#E8F0DA}
+.matrix-cell.q4{background:#C8E0A8}
+.matrix-cell h4{
+  font-family:'Fraunces',serif;
+  font-size:1.15rem;
+  font-weight:600;
+  margin-bottom:0.8rem;
+  letter-spacing:-0.01em;
+}
+.matrix-row{display:flex;flex-direction:column;gap:0.4rem}
+.matrix-row p{font-size:0.82rem;line-height:1.35;color:var(--ink);margin:0}
+.matrix-row p strong{font-weight:700;color:var(--ink)}
+.matrix-x-label{
+  text-align:center;
+  margin-top:1rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+  grid-column:2;
+  display:flex;
+  justify-content:space-between;
+  padding:0 1rem;
+}
+.matrix-x-line{
+  grid-column:2;
+  height:2px;
+  background:var(--ink);
+  margin-top:-0.3rem;
+  position:relative;
+}
+.matrix-x-line::after{
+  content:"";
+  position:absolute;
+  right:-8px;top:-5px;
+  border-left:10px solid var(--ink);
+  border-top:6px solid transparent;
+  border-bottom:6px solid transparent;
+}
+.lepak-legend{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1rem;
+  margin-top:2rem;
+  padding-top:2rem;
+  border-top:1px solid var(--line);
+}
+.legend-item{
+  display:flex;
+  gap:1rem;
+  align-items:flex-start;
+}
+.legend-bullet{
+  width:28px;height:28px;
+  background:var(--lime);
+  border:2px solid var(--ink);
+  border-radius:50%;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  font-weight:700;
+}
+.legend-text strong{display:block;font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:0.15rem}
+.legend-text span{font-size:0.85rem;color:var(--ink-soft)}
+
+/* === 9-BOX MATRIX === */
+.ninebox-wrap{
+  margin-top:2rem;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:3rem;
+  align-items:center;
+}
+.ninebox-grid{
+  display:grid;
+  grid-template-columns:60px 1fr;
+  grid-template-rows:1fr 60px;
+  gap:0.5rem;
+}
+.ninebox-y-axis{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-weight:700;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:8px;
+}
+.ninebox-x-axis{
+  grid-column:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-weight:700;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:8px;
+}
+.ninebox{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:0.5rem;
+  aspect-ratio:1.2;
+}
+.nb-cell{
+  border-radius:8px;
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  font-size:0.85rem;
+  font-weight:600;
+}
+.nb-cell .nb-num{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-style:italic;
+  font-weight:300;
+  line-height:1;
+  opacity:0.55;
+}
+.nb-1{background:#FFD5C7;color:#8C2A0E}
+.nb-2{background:#FFE4B3;color:#8C5A00}
+.nb-3{background:#D4E8B5;color:#3F5E1A}
+.nb-4{background:#FFE4B3;color:#8C5A00}
+.nb-5{background:#D4E8B5;color:#3F5E1A}
+.nb-6{background:#A8D08A;color:#2C4A12}
+.nb-7{background:#D4E8B5;color:#3F5E1A}
+.nb-8{background:#A8D08A;color:#2C4A12}
+.nb-9{background:#7DB85A;color:#fff}
+.ninebox-side h3{
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;
+  font-weight:500;
+  margin-bottom:0.5rem;
+}
+.ninebox-side p{margin-bottom:1rem}
+
+/* === EVOLUCION === */
+.evol-timeline{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  margin-top:2rem;
+  position:relative;
+}
+.evol-step{
+  padding:2.5rem 2rem;
+  position:relative;
+  border-radius:0;
+  border-right:1px solid var(--line);
+}
+.evol-step:last-child{border-right:none}
+.evol-step:nth-child(1){background:#FFF0E5}
+.evol-step:nth-child(2){background:#FFE4D1}
+.evol-step:nth-child(3){background:var(--ink);color:var(--paper)}
+.evol-stage{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:0.4rem;
+  color:var(--coral);
+}
+.evol-step:nth-child(3) .evol-stage{color:var(--lime)}
+.evol-name{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  font-weight:500;
+  margin-bottom:1.2rem;
+  letter-spacing:-0.02em;
+}
+.evol-list{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.evol-list li{
+  font-size:0.92rem;
+  padding-left:1.2rem;
+  position:relative;
+  line-height:1.4;
+}
+.evol-list li::before{
+  content:"";
+  position:absolute;
+  left:0;top:0.55rem;
+  width:8px;height:1px;
+  background:var(--coral);
+}
+.evol-step:nth-child(3) .evol-list li::before{background:var(--lime)}
+
+/* === OBJECTIVES === */
+.obj-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;
+  margin-top:2rem;
+}
+.obj-card{
+  background:var(--paper);
+  border-radius:12px;
+  padding:2rem;
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.obj-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:4px;
+}
+.obj-card:nth-child(1)::before{background:var(--coral)}
+.obj-card:nth-child(2)::before{background:var(--azure)}
+.obj-card:nth-child(3)::before{background:var(--lime-deep)}
+.obj-type{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:1rem;
+}
+.obj-card:nth-child(1) .obj-type{color:var(--coral)}
+.obj-card:nth-child(2) .obj-type{color:var(--azure)}
+.obj-card:nth-child(3) .obj-type{color:var(--lime-deep)}
+.obj-card ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.obj-card li{
+  font-size:0.92rem;
+  display:flex;gap:0.6rem;
+  line-height:1.4;
+}
+.obj-card li::before{content:"◆";font-size:0.6rem;margin-top:0.45rem;color:var(--ink-soft)}
+
+/* === NEW OBJECTIVES (NEXO+, LIDER...) === */
+.new-obj-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.new-obj{
+  background:var(--paper);
+  border-radius:12px;
+  padding:2rem;
+  border:1px solid var(--line);
+  position:relative;
+  transition:transform 0.3s;
+}
+.new-obj:hover{transform:translateY(-6px)}
+.new-obj-num{
+  width:42px;height:42px;
+  background:var(--coral);
+  color:var(--paper);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:1.3rem;
+  margin-bottom:1rem;
+}
+.new-obj:nth-child(2) .new-obj-num{background:var(--azure)}
+.new-obj:nth-child(3) .new-obj-num{background:var(--lime-deep)}
+.new-obj:nth-child(4) .new-obj-num{background:var(--plum)}
+.new-obj-title{
+  font-family:'Fraunces',serif;
+  font-size:1.4rem;
+  font-weight:500;
+  letter-spacing:-0.02em;
+  margin-bottom:0.5rem;
+}
+.new-obj-desc{
+  font-size:0.9rem;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+
+/* === LIDER CUALIDADES === */
+.lider-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+  margin-top:2rem;
+}
+.lider-item{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.5rem;
+  position:relative;
+  min-height:140px;
+  display:flex;
+  flex-direction:column;
+}
+.lider-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  font-weight:700;
+  color:var(--coral);
+  margin-bottom:0.5rem;
+}
+.lider-text{
+  font-family:'Fraunces',serif;
+  font-size:1.05rem;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  line-height:1.25;
+}
+
+/* === TENDENCIAS === */
+.tend-ladder{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  margin-top:2rem;
+  position:relative;
+}
+.tend-step{
+  background:var(--paper);
+  border-radius:14px;
+  padding:2rem 2.5rem;
+  display:grid;
+  grid-template-columns:60px 1fr auto;
+  gap:2rem;
+  align-items:center;
+  border:1px solid var(--line);
+  transition:all 0.3s;
+}
+.tend-step:hover{transform:translateX(10px);box-shadow:0 15px 35px -10px rgba(11,31,51,0.12)}
+.tend-num{
+  width:48px;height:48px;
+  background:var(--lime);
+  border:2px solid var(--ink);
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.4rem;
+}
+.tend-step:nth-child(2){margin-left:5%}
+.tend-step:nth-child(3){margin-left:10%}
+.tend-step:nth-child(4){margin-left:15%}
+.tend-title{
+  font-family:'Fraunces',serif;
+  font-size:1.4rem;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:0.2rem;
+}
+.tend-sub{
+  font-size:0.88rem;
+  color:var(--muted);
+  font-style:italic;
+}
+.tend-arrow{
+  font-size:1.5rem;
+  color:var(--coral);
+}
+
+/* === UPSKILLING TARGETS === */
+.up-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1rem;
+  margin-top:2rem;
+}
+.up-card{
+  background:var(--paper);
+  border-radius:12px;
+  padding:1.8rem 1.3rem;
+  border:1px solid var(--line);
+  text-align:center;
+  position:relative;
+}
+.up-pct{
+  font-family:'Fraunces',serif;
+  font-size:2.5rem;
+  font-weight:500;
+  line-height:1;
+  margin-bottom:0.5rem;
+  letter-spacing:-0.03em;
+}
+.up-card:nth-child(1) .up-pct{color:var(--coral)}
+.up-card:nth-child(2) .up-pct{color:#FBBC04}
+.up-card:nth-child(3) .up-pct{color:#9C27B0}
+.up-card:nth-child(4) .up-pct{color:#34A853}
+.up-card:nth-child(5) .up-pct{color:#9C27B0}
+.up-name{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:0.7rem;
+  line-height:1.1;
+}
+.up-roles{
+  font-size:0.78rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+.up-source{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:0.85rem;
+  color:var(--muted);
+  margin-top:1.5rem;
+  text-align:right;
+}
+
+/* === BENEFICIOS === */
+.ben-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1rem;
+  margin-top:2rem;
+}
+.ben-card{
+  padding:2rem 1.5rem;
+  border-radius:12px;
+  position:relative;
+  border:1px solid var(--line);
+  min-height:200px;
+  display:flex;
+  flex-direction:column;
+}
+.ben-card:nth-child(1){background:#E8F4F8}
+.ben-card:nth-child(2){background:#FFF8E1}
+.ben-card:nth-child(3){background:#F0EAFB}
+.ben-card:nth-child(4){background:#FFE6DC}
+.ben-card:nth-child(5){background:#E8F8E8}
+.ben-icon{
+  width:32px;height:32px;
+  margin-bottom:1rem;
+}
+.ben-title{
+  font-family:'Fraunces',serif;
+  font-size:1.3rem;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  margin-bottom:0.5rem;
+}
+.ben-desc{
+  font-size:0.85rem;
+  color:var(--ink-soft);
+  line-height:1.45;
+}
+.ben-desc ul{margin-top:0.4rem;padding-left:1rem;list-style:none}
+.ben-desc li{position:relative;padding-left:0.8rem;font-size:0.82rem;margin-bottom:0.2rem}
+.ben-desc li::before{content:"·";position:absolute;left:0;font-weight:700}
+
+/* === CULTURA === */
+.cult-wrap{
+  margin-top:2rem;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:14px;
+  padding:3.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.cult-wrap::before{
+  content:"";
+  position:absolute;
+  top:-50%;right:-30%;
+  width:80%;height:200%;
+  background:radial-gradient(circle,rgba(200,247,81,0.15),transparent 60%);
+  pointer-events:none;
+}
+.cult-head{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  margin-bottom:2rem;
+  position:relative;z-index:2;
+}
+.cult-head h3{
+  font-family:'Fraunces',serif;
+  font-size:2.2rem;
+  font-weight:500;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+}
+.cult-head p{color:rgba(245,240,230,0.78);font-size:0.95rem}
+.cult-trio{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+  position:relative;z-index:2;
+  margin-bottom:2rem;
+}
+.cult-card{
+  background:rgba(245,240,230,0.05);
+  border:1px solid rgba(245,240,230,0.18);
+  border-radius:10px;
+  padding:2rem;
+  backdrop-filter:blur(8px);
+}
+.cult-card-icon{
+  width:36px;height:36px;
+  border:1px solid var(--lime);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  color:var(--lime);
+  font-size:1.2rem;
+  margin-bottom:1rem;
+}
+.cult-card h4{
+  font-family:'Fraunces',serif;
+  font-size:1.4rem;
+  font-weight:500;
+  margin-bottom:0.6rem;
+  color:var(--lime);
+}
+.cult-card p{font-size:0.92rem;color:rgba(245,240,230,0.85);line-height:1.5}
+.cult-foot{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  color:rgba(245,240,230,0.5);
+  font-size:0.9rem;
+  text-align:right;
+  position:relative;z-index:2;
+}
+
+/* === FOOTER === */
+.footer{
+  padding:5rem 5vw 3rem;
+  background:var(--ink);
+  color:var(--paper);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.footer::before{
+  content:"FIN · TEMA · 1";
+  position:absolute;
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  font-style:italic;
+  font-size:20rem;
+  line-height:1;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  color:rgba(245,240,230,0.04);
+  letter-spacing:-0.05em;
+  pointer-events:none;
+  white-space:nowrap;
+}
+.footer-content{position:relative;z-index:2}
+.footer h3{
+  font-family:'Fraunces',serif;
+  font-size:2.5rem;
+  font-weight:400;
+  letter-spacing:-0.02em;
+  margin-bottom:1rem;
+}
+.footer p{
+  color:rgba(245,240,230,0.6);
+  max-width:500px;
+  margin:0 auto;
+}
+.footer-mark{
+  margin-top:3rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-eyebrow{animation:fadeUp 0.7s ease both}
+.hero-title{animation:fadeUp 0.9s 0.1s ease both}
+.hero-sub{animation:fadeUp 0.9s 0.3s ease both}
+.hero-meta{animation:fadeUp 0.9s 0.5s ease both}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* === RESPONSIVE === */
+@media (max-width: 980px){
+  .roadmap{grid-template-columns:repeat(2,1fr)}
+  .scale-grid{grid-template-columns:1fr 1fr}
+  .retos-grid,.models-grid,.obj-grid{grid-template-columns:1fr}
+  .env-grid,.workers-grid,.ninebox-wrap{grid-template-columns:1fr}
+  .nexo-grid{grid-template-columns:1fr;gap:1rem}
+  .nexo-line{display:none}
+  .up-grid{grid-template-columns:repeat(2,1fr)}
+  .ben-grid{grid-template-columns:repeat(2,1fr)}
+  .lider-grid{grid-template-columns:repeat(2,1fr)}
+  .new-obj-grid{grid-template-columns:repeat(2,1fr)}
+  .evol-timeline{grid-template-columns:1fr}
+  .univ-grid,.cult-trio{grid-template-columns:1fr}
+  .twenty-block{grid-template-columns:1fr;padding:2rem}
+  .conflict-banner{grid-template-columns:1fr}
+  .tend-step{margin-left:0!important;grid-template-columns:48px 1fr}
+  .tend-arrow{display:none}
+  .matrix-container{grid-template-columns:1fr}
+  .matrix-y-label{writing-mode:horizontal-tb;transform:none;padding:0.5rem}
+  .cult-head{grid-template-columns:1fr}
+  .hero-glyph{font-size:60vw}
+  .process-step{grid-template-columns:50px 1fr;gap:1rem}
+  .process-detail{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-nav">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>Dirección de RR. HH.</span>
+    </div>
+    <div class="tag-pill">Tema 01 · de 07</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Marco de referencia · 2025-2026</div>
+    <h1 class="display hero-title">
+      La dirección<br>
+      de los <em>Recursos</em><br>
+      Humanos.
+    </h1>
+    <p class="hero-sub">
+      Una mirada profunda al departamento que conecta empresa y trabajadores: sus retos, modelos, evolución histórica y las tendencias que están redefiniendo cómo gestionamos a las personas en las organizaciones contemporáneas.
+    </p>
+
+    <div class="hero-meta">
+      <div class="meta-block">
+        <span class="meta-label">Asignatura</span>
+        <span class="meta-value">Dirección de RR. HH.</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-label">Tema</span>
+        <span class="meta-value">01</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-label">Apartados</span>
+        <span class="meta-value">06 secciones</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-label">Referencias</span>
+        <span class="meta-value">Gómez-Mejía · Dolan · Lepak-Snell</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-glyph">RH</div>
+</section>
+
+
+<!-- ============ ROADMAP ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">00</div>
+    <div>
+      <span class="section-kicker">Recorrido completo</span>
+      <h2 class="section-title">El temario de la asignatura, de un vistazo.</h2>
+    </div>
+  </div>
+  <p class="lead">Antes de adentrarnos en este primer tema, situémoslo en el conjunto del curso. Estos son los siete bloques que recorreremos.</p>
+
+  <div class="roadmap reveal">
+    <div class="road-step active">
+      <span class="road-status">Aquí</span>
+      <div class="road-num">01</div>
+      <div class="road-title">La dirección de los RR. HH.</div>
+      <div class="road-desc">Marco de referencia, retos y tendencias.</div>
+    </div>
+    <div class="road-step">
+      <span class="road-status">Siguiente</span>
+      <div class="road-num">02</div>
+      <div class="road-title">Planificación de necesidades</div>
+      <div class="road-desc">Anticipar la demanda de personal.</div>
+    </div>
+    <div class="road-step">
+      <span class="road-status">03</span>
+      <div class="road-num">03</div>
+      <div class="road-title">Estructura y flujo de trabajo</div>
+      <div class="road-desc">Gestión organizativa.</div>
+    </div>
+    <div class="road-step">
+      <span class="road-status">04</span>
+      <div class="road-num">04</div>
+      <div class="road-title">Reclutamiento y selección</div>
+      <div class="road-desc">Atraer e integrar empleados.</div>
+    </div>
+    <div class="road-step">
+      <span class="road-status">05</span>
+      <div class="road-num">05</div>
+      <div class="road-title">Retribuciones</div>
+      <div class="road-desc">Gestión salarial y compensación.</div>
+    </div>
+    <div class="road-step">
+      <span class="road-status">06</span>
+      <div class="road-num">06</div>
+      <div class="road-title">Evaluación del desempeño</div>
+      <div class="road-desc">Medir y gestionar el rendimiento.</div>
+    </div>
+    <div class="road-step">
+      <span class="road-status">07</span>
+      <div class="road-num">07</div>
+      <div class="road-title">Formación y carrera</div>
+      <div class="road-desc">Desarrollo profesional.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 1: LOS RRHH EN LA EMPRESA ============ -->
+<section style="background:var(--bg-2)">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <div>
+      <span class="section-kicker">Capítulo primero</span>
+      <h2 class="section-title">Los recursos humanos en la empresa.</h2>
+    </div>
+  </div>
+  <p class="lead">Toda empresa se construye sobre una escala: empezamos siendo individuos sueltos y terminamos formando organizaciones que producen valor para el mercado.</p>
+
+  <div class="scale-grid reveal">
+    <div class="scale-card">
+      <div class="scale-icon-wrap">
+        <svg class="scale-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <span class="scale-label">Nivel 01</span>
+      <h3 class="scale-title">Individuos</h3>
+      <p class="scale-desc">Personas independientes. Cada una con sus metas, valores y rutinas propias. Sin vínculo formal entre sí.</p>
+      <div class="scale-arrow">→</div>
+    </div>
+    <div class="scale-card">
+      <div class="scale-icon-wrap">
+        <svg class="scale-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 18c0-2 2-3 3.5-3s3.5 1 3.5 3"/></svg>
+      </div>
+      <span class="scale-label">Nivel 02</span>
+      <h3 class="scale-title">Equipo</h3>
+      <p class="scale-desc">Personas agrupadas por un objetivo común. Empieza a haber coordinación, pero todavía sin reglas formales.</p>
+      <div class="scale-arrow">→</div>
+    </div>
+    <div class="scale-card">
+      <div class="scale-icon-wrap">
+        <svg class="scale-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+      </div>
+      <span class="scale-label">Nivel 03</span>
+      <h3 class="scale-title">Organización</h3>
+      <p class="scale-desc">Personas con objetivo común <strong>más</strong> reglas y/o estructuras para conseguir ese fin. Aparece la jerarquía.</p>
+      <div class="scale-arrow">→</div>
+    </div>
+    <div class="scale-card">
+      <div class="scale-icon-wrap">
+        <svg class="scale-icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-8h6v8"/></svg>
+      </div>
+      <span class="scale-label">Nivel 04</span>
+      <h3 class="scale-title">Empresa</h3>
+      <p class="scale-desc">Organizaciones que ponen a la venta un producto o un servicio. La actividad económica define la diferencia.</p>
+    </div>
+  </div>
+
+  <!-- Conflict banner -->
+  <div class="conflict-banner reveal">
+    <div class="conflict-icon">!</div>
+    <div class="conflict-text">
+      <h3>Cuando agrupamos personas, surgen <em>conflictos</em>.</h3>
+      <p>Aunque compartan un objetivo común, las diferencias son inevitables. Por eso es necesaria la mediación: alguien que aproxime intereses divergentes y reduzca la fricción.</p>
+      <div class="conflict-tags">
+        <span class="conflict-tag">Conflictos</span>
+        <span class="conflict-tag">Discrepancias</span>
+        <span class="conflict-tag">Intereses distintos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nexo -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2.2rem;font-weight:500;margin-bottom:1.5rem;letter-spacing:-0.02em">El departamento como nexo de unión.</h3>
+    <p style="margin-bottom:0">Un Departamento de Recursos Humanos —o el líder de cualquier departamento— debe actuar como puente entre los intereses de la empresa y los de sus trabajadores, ajustando objetivos que satisfagan a ambas partes.</p>
+
+    <div class="nexo-grid reveal">
+      <div class="nexo-side">
+        <h4>Empresa</h4>
+        <p>Resultados, productividad, competitividad, cumplimiento.</p>
+      </div>
+      <div class="nexo-center">
+        <div class="nexo-line left"></div>
+        <div class="nexo-line right"></div>
+        <div class="nexo-bubble">
+          <span style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.3rem;font-family:'JetBrains Mono',monospace">RR. HH.</span>
+          Nexo<br>de unión
+        </div>
+      </div>
+      <div class="nexo-side">
+        <h4>Trabajadores</h4>
+        <p>Desarrollo, motivación, calidad de vida laboral, reconocimiento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla peticiones -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2.2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Lo que piden hoy los trabajadores.</h3>
+    <p style="margin-bottom:1rem">Evolución de las peticiones adicionales (más allá del salario) de un año a otro. Observa cómo cambian las prioridades del talento.</p>
+
+    <div class="demand-table reveal">
+      <table>
+        <thead>
+          <tr><th>Petición adicional</th><th>2018</th><th>2019</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Día de cumpleaños libre</td><td class="cell-na">N/A</td><td class="cell-grow">4</td></tr>
+          <tr><td>24/12 – 31/12 libre</td><td class="cell-na">N/A</td><td class="cell-grow">5</td></tr>
+          <tr><td>Jornada intensiva julio – agosto</td><td>24</td><td class="cell-grow">26</td></tr>
+          <tr><td>Teletrabajo</td><td>14</td><td class="cell-grow">20</td></tr>
+          <tr><td>Actividades fuera de la oficina</td><td>2</td><td>2</td></tr>
+          <tr><td>Vacaciones flexibles y laborables</td><td>24</td><td class="cell-grow">27</td></tr>
+          <tr><td>Formación</td><td>0</td><td class="cell-grow">10</td></tr>
+          <tr><td>Cesta de Navidad</td><td>1</td><td class="cell-grow">3</td></tr>
+          <tr><td>Flexibilidad horaria</td><td>23</td><td class="cell-fall">1</td></tr>
+          <tr><td>Fruta en la oficina</td><td class="cell-na">N/A</td><td class="cell-grow">2</td></tr>
+          <tr><td>Gimnasio en oficina / cuota</td><td>1</td><td>1</td></tr>
+          <tr><td>Café y té gratis</td><td class="cell-na">N/A</td><td class="cell-grow">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 20% time -->
+  <div class="twenty-block reveal">
+    <div>
+      <h3 class="twenty-q">¿Surgieron Gmail y Street View de proyectos marcados por la <em>Dirección General</em>?</h3>
+      <div class="twenty-answer">
+        <p>No exactamente. Nacieron del célebre <strong>“20% Time”</strong> de Google: una política que permitía a los empleados dedicar el 20% de su jornada a proyectos personales que considerasen útiles para la compañía.</p>
+        <p style="color:var(--muted);font-style:italic">Una lección poderosa: dar autonomía al talento puede generar más innovación que cualquier directriz top-down.</p>
+      </div>
+    </div>
+    <div>
+      <div class="twenty-badge">20%</div>
+      <div class="twenty-badge-sub">Time policy · Google</div>
+    </div>
+  </div>
+
+  <!-- Workers comparison -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2.2rem;font-weight:500;margin-bottom:1.5rem;letter-spacing:-0.02em">Trabajadores pasivos vs. activos.</h3>
+    <p style="margin-bottom:0">El perfil del empleado ha cambiado radicalmente. Comparemos lo que esperan unos y otros, y lo que la empresa necesita ofrecerles.</p>
+
+    <div class="workers-grid reveal">
+      <div class="worker-card passive">
+        <span class="worker-label">Modelo · 01</span>
+        <div class="worker-period">Hasta mediados del siglo XX</div>
+        <h4 class="worker-title">Trabajadores pasivos</h4>
+        <ul class="worker-list">
+          <li>Construir una relación de confianza</li>
+          <li>Experiencias y testimonios</li>
+          <li>Comunicación detallada</li>
+          <li>Directrices claras</li>
+          <li>Revisión y control constante</li>
+          <li>Feedback estructurado</li>
+          <li>Dificultad: rigidez del modelo</li>
+        </ul>
+      </div>
+      <div class="worker-card active">
+        <span class="worker-label">Modelo · 02</span>
+        <div class="worker-period">Actualidad</div>
+        <h4 class="worker-title">Trabajadores activos</h4>
+        <ul class="worker-list">
+          <li>Propuestas de valor</li>
+          <li>Toma de decisiones propia</li>
+          <li>Impacto real en la organización</li>
+          <li>Más el proyecto que el dinero</li>
+          <li>Reinvención constante</li>
+          <li>Rotación elevada</li>
+          <li>Dificultad: fidelización</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 2: RETOS ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <div>
+      <span class="section-kicker">Capítulo segundo</span>
+      <h2 class="section-title">Retos en la gestión de los recursos humanos.</h2>
+    </div>
+  </div>
+  <p class="lead">Antes de hablar de retos, una matiz fundamental: la palabra <em>gestión</em>. Gestionar implica <strong>todas las decisiones que se toman en una empresa para conseguir los objetivos y que afectan, directa o indirectamente, a los trabajadores</strong>.</p>
+
+  <p style="margin-top:1.5rem">Con esa definición sobre la mesa, Gómez-Mejía (2008) propone tres grandes frentes de batalla.</p>
+
+  <div class="retos-grid reveal">
+    <div class="reto-card">
+      <div class="reto-head">
+        <div class="reto-num">01</div>
+        <div class="reto-label">Reto 01</div>
+        <div class="reto-title">El entorno</div>
+      </div>
+      <div class="reto-body">
+        <ul>
+          <li>Rapidez en los cambios</li>
+          <li>Legislación cambiante</li>
+          <li>Digitalización ¿necesaria?</li>
+          <li>Globalización</li>
+          <li>Crecimiento del sector servicios</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reto-card">
+      <div class="reto-head">
+        <div class="reto-num">02</div>
+        <div class="reto-label">Reto 02</div>
+        <div class="reto-title">La organización</div>
+      </div>
+      <div class="reto-body">
+        <ul>
+          <li>Posición competitiva</li>
+          <li>Reducciones de plantilla</li>
+          <li>Cultura empresarial</li>
+          <li>Reestructuraciones</li>
+          <li>Descentralización</li>
+        </ul>
+      </div>
+    </div>
+    <div class="reto-card">
+      <div class="reto-head">
+        <div class="reto-num">03</div>
+        <div class="reto-label">Reto 03</div>
+        <div class="reto-title">El individuo</div>
+      </div>
+      <div class="reto-body">
+        <ul>
+          <li>Ética y RSC (ESG)</li>
+          <li>Productividad</li>
+          <li>Fuga de cerebros</li>
+          <li>¿Sentirse identificado?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="fuente">Fuente: Gómez-Mejía (2008)</p>
+
+
+  <!-- Condicionantes -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2.2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Condicionantes en la gestión.</h3>
+    <p style="margin-bottom:0">Dolan et. al. (2014) distingue los factores que condicionan la toma de decisiones en RR. HH. en dos esferas: externos e internos.</p>
+
+    <div class="cond-wrap reveal">
+      <svg class="cond-svg" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+        <!-- External ring -->
+        <circle cx="400" cy="240" r="220" fill="none" stroke="#E8542B" stroke-width="2" stroke-dasharray="6 4" opacity="0.6"/>
+        <!-- Internal ring -->
+        <circle cx="400" cy="240" r="130" fill="#FFFCF5" stroke="#0B1F33" stroke-width="2"/>
+        <!-- Center -->
+        <circle cx="400" cy="240" r="58" fill="#C8F751" stroke="#0B1F33" stroke-width="3"/>
+        <text x="400" y="237" text-anchor="middle" font-family="Fraunces" font-size="22" font-weight="600" fill="#0B1F33">RR. HH.</text>
+        <text x="400" y="258" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" fill="#0B1F33" letter-spacing="2">CORE</text>
+
+        <!-- External labels -->
+        <text x="400" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#E8542B" letter-spacing="3">ENTORNO EXTERNO</text>
+
+        <g font-family="Manrope" font-size="14" font-weight="600" fill="#0B1F33">
+          <text x="195" y="100" text-anchor="middle">Leyes</text>
+          <text x="605" y="100" text-anchor="middle">Economía</text>
+          <text x="115" y="245" text-anchor="end">Mercado</text>
+          <text x="685" y="245" text-anchor="start">Tecnología</text>
+        </g>
+        <!-- External dots -->
+        <g fill="#E8542B">
+          <circle cx="195" cy="115" r="4"/>
+          <circle cx="605" cy="115" r="4"/>
+          <circle cx="130" cy="245" r="4"/>
+          <circle cx="670" cy="245" r="4"/>
+        </g>
+
+        <!-- Internal labels (orbiting around inner circle) -->
+        <text x="400" y="143" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#2E6FB8" letter-spacing="3">ENTORNO INTERNO</text>
+
+        <g font-family="Manrope" font-size="13" font-weight="600" fill="#0B1F33">
+          <text x="290" y="190" text-anchor="middle">Estrategia</text>
+          <text x="510" y="190" text-anchor="middle">Alta Dirección</text>
+          <text x="290" y="310" text-anchor="middle">Cultura</text>
+          <text x="510" y="310" text-anchor="middle">Tamaño</text>
+        </g>
+        <!-- Internal dots -->
+        <g fill="#2E6FB8">
+          <circle cx="290" cy="200" r="3"/>
+          <circle cx="510" cy="200" r="3"/>
+          <circle cx="290" cy="320" r="3"/>
+          <circle cx="510" cy="320" r="3"/>
+        </g>
+
+        <!-- Legend -->
+        <g transform="translate(40,440)">
+          <circle cx="0" cy="0" r="5" fill="#E8542B"/>
+          <text x="12" y="4" font-family="JetBrains Mono" font-size="10" fill="#6B7B8C">EXTERNO</text>
+          <circle cx="110" cy="0" r="5" fill="#2E6FB8"/>
+          <text x="122" y="4" font-family="JetBrains Mono" font-size="10" fill="#6B7B8C">INTERNO</text>
+        </g>
+        <text x="760" y="448" text-anchor="end" font-family="Fraunces" font-style="italic" font-size="11" fill="#6B7B8C">Fuente: Dolan et. al. (2014)</text>
+      </svg>
+    </div>
+  </div>
+
+
+  <!-- Strategic process -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2.2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Elementos de la gestión estratégica.</h3>
+    <p style="margin-bottom:0">El proceso secuencial que orienta las decisiones de RR. HH. en la dirección de la empresa.</p>
+
+    <div class="process-flow reveal">
+      <div class="process-step">
+        <span class="process-num">01</span>
+        <span class="process-name">Análisis estratégico</span>
+        <span class="process-detail">Misión, análisis interno y análisis externo de la organización.</span>
+      </div>
+      <div class="process-step">
+        <span class="process-num">02</span>
+        <span class="process-name">Elaboración de objetivos</span>
+        <span class="process-detail">Concreción de las metas que deben perseguirse a corto, medio y largo plazo.</span>
+      </div>
+      <div class="process-step">
+        <span class="process-num">03</span>
+        <span class="process-name">Diseño de planes estratégicos</span>
+        <span class="process-detail">Definición del cómo: rutas, prioridades y asignación de recursos.</span>
+      </div>
+      <div class="process-step">
+        <span class="process-num">04</span>
+        <span class="process-name">Implantación de las estrategias</span>
+        <span class="process-detail">Ejecución de los planes diseñados con la implicación de todos los niveles.</span>
+      </div>
+      <div class="process-step">
+        <span class="process-num">05</span>
+        <span class="process-name">Seguimiento de las estrategias</span>
+        <span class="process-detail">Control de avance, revisión de KPIs y ajustes necesarios sobre la marcha.</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Macro / Micro -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2.2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Análisis externo: macro y microentorno.</h3>
+    <p style="margin-bottom:0">El entorno externo se divide en dos capas concéntricas alrededor del núcleo de la empresa.</p>
+
+    <div class="env-grid reveal">
+      <div class="env-card">
+        <h3>Macroentorno</h3>
+        <span class="env-sub">Las grandes dimensiones</span>
+        <div class="dim-grid">
+          <div class="dim-chip">D. económica</div>
+          <div class="dim-chip">D. política</div>
+          <div class="dim-chip">D. ecológica</div>
+          <div class="dim-chip">D. tecnológica</div>
+          <div class="dim-chip" style="grid-column:1/-1">D. sociocultural</div>
+        </div>
+        <div class="env-q">¿Qué efectos tiene el ciclo económico en la gestión de RR. HH.? ¿Varía la estrategia para atraer talento, seleccionar y remunerar en función de las dimensiones del macroentorno?</div>
+      </div>
+      <div class="env-card">
+        <h3>Microentorno</h3>
+        <span class="env-sub">Los actores cercanos</span>
+        <div class="dim-grid">
+          <div class="dim-chip">Clientes</div>
+          <div class="dim-chip">Competencia</div>
+          <div class="dim-chip">Proveedores</div>
+          <div class="dim-chip">Distribuidores</div>
+        </div>
+        <div class="env-q">¿Condicionan los competidores las decisiones en la gestión de RR. HH.? ¿Afectan los proveedores a decisiones de outsourcing?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 3: MODELOS ============ -->
+<section style="background:var(--bg-2)">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <div>
+      <span class="section-kicker">Capítulo tercero</span>
+      <h2 class="section-title">Modelos de gestión de los recursos humanos.</h2>
+    </div>
+  </div>
+  <p class="lead">Existen distintos enfoques teóricos para responder a una pregunta de fondo: <em>¿cómo debe diseñarse la política de personas?</em> Veamos los tres grandes.</p>
+
+  <!-- Enfoque contingente -->
+  <h3 class="display" style="font-size:1.6rem;font-weight:500;margin-top:3rem;margin-bottom:0.3rem;letter-spacing:-0.02em">Enfoque contingente <span style="color:var(--coral);font-style:italic;font-weight:300">— nada es absoluto</span></h3>
+  <p style="margin-bottom:0">Las prácticas óptimas dependen del contexto (estrategia, sector, mercado). Tres modelos clásicos.</p>
+
+  <div class="models-grid reveal">
+    <div class="model-card">
+      <div class="model-big">01</div>
+      <div class="model-tag">Modelo · 01</div>
+      <h4 class="model-name">Miles &amp; Snow</h4>
+      <p class="model-strat"><strong>Estrategia de defensa y exploración.</strong> Distingue empresas que protegen su nicho (defensoras) de las que buscan continuamente nuevas oportunidades (exploradoras).</p>
+    </div>
+    <div class="model-card">
+      <div class="model-big">02</div>
+      <div class="model-tag">Modelo · 02</div>
+      <h4 class="model-name">Schuler &amp; Jackson</h4>
+      <p class="model-strat"><strong>Estrategia de calidad y costes.</strong> Las prácticas de RR. HH. se alinean según se compita por diferenciación de calidad o por liderazgo en costes.</p>
+    </div>
+    <div class="model-card">
+      <div class="model-big">03</div>
+      <div class="model-tag">Modelo · 03</div>
+      <h4 class="model-name">Arthur</h4>
+      <p class="model-strat"><strong>Estrategia de reducción de costes y de compromiso.</strong> Dos lógicas opuestas: minimizar gastos laborales o construir vínculos duraderos con el talento.</p>
+    </div>
+  </div>
+
+  <!-- Enfoque universalista -->
+  <div class="univ-banner reveal">
+    <div class="univ-head">
+      <h3 class="univ-title">Enfoque universalista</h3>
+      <span class="univ-sub">Prácticas de alto rendimiento · Sistemas de compromiso</span>
+    </div>
+    <p style="color:rgba(245,240,230,0.78);max-width:700px;margin-bottom:2rem;position:relative;z-index:2">A diferencia del contingente, asume que existen prácticas <strong>universalmente válidas</strong> que siempre mejoran el rendimiento, independientemente del contexto.</p>
+
+    <div class="univ-grid">
+      <div class="univ-item">
+        <div class="univ-item-num">01</div>
+        <div class="univ-item-text">Seguridad en el empleo</div>
+      </div>
+      <div class="univ-item">
+        <div class="univ-item-num">02</div>
+        <div class="univ-item-text">Reclutamiento y selección selectivos. Equipos autogestionados</div>
+      </div>
+      <div class="univ-item">
+        <div class="univ-item-num">03</div>
+        <div class="univ-item-text">Desarrollo de habilidades</div>
+      </div>
+      <div class="univ-item">
+        <div class="univ-item-num">04</div>
+        <div class="univ-item-text">Implicación del trabajador: toma de decisiones, diseño de incentivos, autonomía</div>
+      </div>
+      <div class="univ-item">
+        <div class="univ-item-num">05</div>
+        <div class="univ-item-text">Retribución según resultados</div>
+      </div>
+      <div class="univ-item">
+        <div class="univ-item-num">06</div>
+        <div class="univ-item-text">Promoción interna</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Teoría de recursos y capacidades -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2rem;font-weight:500;margin-bottom:0.3rem;letter-spacing:-0.02em">Teoría de los recursos y las capacidades.</h3>
+    <p class="lead" style="margin-bottom:1rem">¿Qué es lo que hace verdaderamente diferente a una empresa? La respuesta: <strong style="color:var(--coral)">el capital humano</strong>.</p>
+
+    <div class="lepak-wrap reveal">
+      <div class="lepak-head">
+        <h3>Arquitectura del capital humano</h3>
+        <div class="lepak-author">Modelo de Lepak y Snell</div>
+      </div>
+
+      <div class="matrix-container">
+        <div class="matrix-y-label">Especificidad del capital humano →</div>
+        <div>
+          <div class="matrix">
+            <div class="matrix-corner"></div>
+            <div class="matrix-axis">Externalización · Internalización</div>
+
+            <!-- Row 1: Alta especificidad -->
+            <div class="matrix-cell q1">
+              <h4>ALTA · Externalización</h4>
+              <div class="matrix-row">
+                <p><strong>Modo de empleo:</strong> Alianza</p>
+                <p><strong>Relación:</strong> Partnership</p>
+                <p><strong>Configuración:</strong> Colaboración</p>
+              </div>
+            </div>
+            <div class="matrix-cell q2">
+              <h4>ALTA · Internalización</h4>
+              <div class="matrix-row">
+                <p><strong>Modo de empleo:</strong> Desarrollo interno</p>
+                <p><strong>Relación:</strong> Basada en la organización</p>
+                <p><strong>Configuración:</strong> Compromiso</p>
+              </div>
+            </div>
+
+            <!-- Row 2: Baja especificidad -->
+            <div class="matrix-cell q3">
+              <h4>BAJA · Externalización</h4>
+              <div class="matrix-row">
+                <p><strong>Modo de empleo:</strong> Contratación</p>
+                <p><strong>Relación:</strong> Transaccional</p>
+                <p><strong>Configuración:</strong> Cumplimiento</p>
+              </div>
+            </div>
+            <div class="matrix-cell q4">
+              <h4>BAJA · Internalización</h4>
+              <div class="matrix-row">
+                <p><strong>Modo de empleo:</strong> Adquisición</p>
+                <p><strong>Relación:</strong> Simbiótica</p>
+                <p><strong>Configuración:</strong> Basada en el mercado</p>
+              </div>
+            </div>
+          </div>
+          <div class="matrix-x-line"></div>
+          <div class="matrix-x-label"><span>Bajo</span><span>VALOR DEL CAPITAL HUMANO</span><span>Alto</span></div>
+        </div>
+      </div>
+
+      <div class="lepak-legend">
+        <div class="legend-item">
+          <div class="legend-bullet">D</div>
+          <div class="legend-text">
+            <strong>Desarrollo interno</strong>
+            <span>Contribuye directamente al desarrollo de las competencias core.</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bullet">A</div>
+          <div class="legend-text">
+            <strong>Adquisición</strong>
+            <span>Hoy puede ser beneficioso, pero es finito.</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bullet">C</div>
+          <div class="legend-text">
+            <strong>Contratación</strong>
+            <span>Altamente disponible en el mercado. Posible disminución de costes externalizando.</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-bullet">AL</div>
+          <div class="legend-text">
+            <strong>Alianza</strong>
+            <span>Establecimiento de colaboraciones estables con otros agentes.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 9-box -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Matriz 9-Box · Rendimiento y potencial.</h3>
+    <p style="margin-bottom:0">Una herramienta clásica para el diagnóstico estratégico del talento. Cruza el desempeño actual con el potencial de crecimiento futuro.</p>
+
+    <div class="ninebox-wrap reveal">
+      <div class="ninebox-grid">
+        <div class="ninebox-y-axis">Potencial →</div>
+        <div class="ninebox">
+          <div class="nb-cell nb-7"><span class="nb-num">7</span><span>Potential Player</span></div>
+          <div class="nb-cell nb-8"><span class="nb-num">8</span><span>High Potential</span></div>
+          <div class="nb-cell nb-9"><span class="nb-num">9</span><span>Star ★</span></div>
+          <div class="nb-cell nb-4"><span class="nb-num">4</span><span>Inconsistent Player</span></div>
+          <div class="nb-cell nb-5"><span class="nb-num">5</span><span>Key Player</span></div>
+          <div class="nb-cell nb-6"><span class="nb-num">6</span><span>High Performer</span></div>
+          <div class="nb-cell nb-1"><span class="nb-num">1</span><span>Dilemma</span></div>
+          <div class="nb-cell nb-2"><span class="nb-num">2</span><span>Solid Player</span></div>
+          <div class="nb-cell nb-3"><span class="nb-num">3</span><span>Trusted Player</span></div>
+        </div>
+        <div></div>
+        <div class="ninebox-x-axis">Performance →</div>
+      </div>
+
+      <div class="ninebox-side">
+        <h3>Diagnóstico en nueve casillas.</h3>
+        <p>Cada empleado se sitúa en una casilla del 1 al 9 según su rendimiento (eje horizontal) y su potencial (eje vertical).</p>
+        <p style="color:var(--ink-soft)"><strong>Casilla 9 (Star)</strong>: alto en ambos ejes. Es el perfil a retener y promocionar.<br><br><strong>Casilla 1 (Dilemma)</strong>: bajo en ambos. Decisión difícil sobre formación o salida.<br><br>El resto se ubica en posiciones intermedias y exige planes de desarrollo específicos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 4: EVOLUCION ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <div>
+      <span class="section-kicker">Capítulo cuarto</span>
+      <h2 class="section-title">Evolución del Departamento de RR. HH.</h2>
+    </div>
+  </div>
+  <p class="lead">El rol del departamento de personas ha cambiado por completo en las últimas décadas: pasó de ser una oficina puramente administrativa a convertirse en un actor estratégico del negocio.</p>
+
+  <div class="evol-timeline reveal">
+    <div class="evol-step">
+      <div class="evol-stage">Etapa 01</div>
+      <h4 class="evol-name">Administrativo</h4>
+      <ul class="evol-list">
+        <li>Exclusivamente cumplimiento de las reglas</li>
+        <li>Orientación a burocracia y control numérico</li>
+      </ul>
+    </div>
+    <div class="evol-step">
+      <div class="evol-stage">Etapa 02</div>
+      <h4 class="evol-name">Socio-jurídico</h4>
+      <ul class="evol-list">
+        <li>Enfoque hacia las relaciones laborales</li>
+        <li>Negociación de conflictos laborales</li>
+      </ul>
+    </div>
+    <div class="evol-step">
+      <div class="evol-stage">Etapa 03 · Actual</div>
+      <h4 class="evol-name">Estratégico</h4>
+      <ul class="evol-list">
+        <li>Integrar al trabajador en la toma de decisiones</li>
+        <li>Crear cultura de empresa</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- Objetivos -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Objetivos del departamento — visión clásica.</h3>
+    <p style="margin-bottom:0">Tradicionalmente se han clasificado en tres bloques:</p>
+
+    <div class="obj-grid reveal">
+      <div class="obj-card">
+        <div class="obj-type">→ Objetivos explícitos</div>
+        <ul>
+          <li>Atraer personal cualificado y retener a los adecuados</li>
+          <li>Motivar para conseguir compromiso y rendimiento</li>
+          <li>Fomentar la formación, el crecimiento y el desarrollo profesional</li>
+        </ul>
+      </div>
+      <div class="obj-card">
+        <div class="obj-type">→ Objetivos implícitos</div>
+        <ul>
+          <li>Mayor productividad</li>
+          <li>Cumplimiento de la normativa</li>
+          <li>Mejorar la calidad de vida en el trabajo</li>
+        </ul>
+      </div>
+      <div class="obj-card">
+        <div class="obj-type">→ Objetivos a largo plazo</div>
+        <ul>
+          <li>Resultados</li>
+          <li>Competitividad</li>
+          <li>Transformación y adaptabilidad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Nuevos objetivos -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Nuevos objetivos.</h3>
+    <p style="margin-bottom:0">El departamento moderno asume cuatro funciones adicionales que lo elevan a socio estratégico.</p>
+
+    <div class="new-obj-grid reveal">
+      <div class="new-obj">
+        <div class="new-obj-num">1</div>
+        <h4 class="new-obj-title">Nexo +</h4>
+        <p class="new-obj-desc">Vínculo de los recursos humanos con los clientes externos e internos de la organización.</p>
+      </div>
+      <div class="new-obj">
+        <div class="new-obj-num">2</div>
+        <h4 class="new-obj-title">Líder</h4>
+        <p class="new-obj-desc">Líder del cambio: impulsa la transformación organizativa en momentos de incertidumbre.</p>
+      </div>
+      <div class="new-obj">
+        <div class="new-obj-num">3</div>
+        <h4 class="new-obj-title">Global</h4>
+        <p class="new-obj-desc">Desarrollo y aplicación de habilidades globales que crucen fronteras y culturas.</p>
+      </div>
+      <div class="new-obj">
+        <div class="new-obj-num">4</div>
+        <h4 class="new-obj-title">Me</h4>
+        <p class="new-obj-desc">Autodiagnóstico y evaluación constante del propio departamento de RR. HH.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Cualidades de un líder -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:2rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Cualidades de un líder de RR. HH.</h3>
+    <p style="margin-bottom:0">Ocho rasgos que distinguen al responsable de personas en una organización contemporánea.</p>
+
+    <div class="lider-grid reveal">
+      <div class="lider-item"><div class="lider-num">01</div><div class="lider-text">Ritmo y complejidad del cambio</div></div>
+      <div class="lider-item"><div class="lider-num">02</div><div class="lider-text">Crisis de productividad</div></div>
+      <div class="lider-item"><div class="lider-num">03</div><div class="lider-text">Análisis del lugar de trabajo</div></div>
+      <div class="lider-item"><div class="lider-num">04</div><div class="lider-text">Costes de personal <span style="color:var(--muted);font-style:italic;font-family:'Manrope';font-size:0.85rem">(+ del 50% de la empresa)</span></div></div>
+      <div class="lider-item"><div class="lider-num">05</div><div class="lider-text">Gestión de reducción, fusión y adquisición</div></div>
+      <div class="lider-item"><div class="lider-num">06</div><div class="lider-text">Mayor toma de decisiones y estrategia</div></div>
+      <div class="lider-item"><div class="lider-num">07</div><div class="lider-text">Relación con todo el staff</div></div>
+      <div class="lider-item"><div class="lider-num">08</div><div class="lider-text">Reinvención permanente</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 5: TENDENCIAS ============ -->
+<section style="background:var(--bg-2)">
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <div>
+      <span class="section-kicker">Capítulo quinto</span>
+      <h2 class="section-title">Nuevas tendencias en Recursos Humanos.</h2>
+    </div>
+  </div>
+  <p class="lead">Cuatro grandes movimientos están redefiniendo la profesión, en orden creciente de impacto y novedad.</p>
+
+  <div class="tend-ladder reveal">
+    <div class="tend-step">
+      <div class="tend-num">1</div>
+      <div>
+        <div class="tend-title">Flexibilidad — Conciliación — Teletrabajo</div>
+        <div class="tend-sub">Equilibrio vida-trabajo como ventaja competitiva para retener talento.</div>
+      </div>
+      <div class="tend-arrow">↗</div>
+    </div>
+    <div class="tend-step">
+      <div class="tend-num">2</div>
+      <div>
+        <div class="tend-title">Employer branding · <em style="font-family:'Fraunces';font-style:italic;font-weight:300">«Quiero que quieras trabajar aquí»</em></div>
+        <div class="tend-sub">Marca empleadora. Pensar la experiencia del empleado como un producto (UX, UI).</div>
+      </div>
+      <div class="tend-arrow">↗</div>
+    </div>
+    <div class="tend-step">
+      <div class="tend-num">3</div>
+      <div>
+        <div class="tend-title">Upskilling &amp; Reskilling · Coaching y mentoring</div>
+        <div class="tend-sub">Aumentar capacidades existentes (upskilling) o reorientarlas (reskilling).</div>
+      </div>
+      <div class="tend-arrow">↗</div>
+    </div>
+    <div class="tend-step">
+      <div class="tend-num">4</div>
+      <div>
+        <div class="tend-title">¿Inteligencia Artificial? · La tecnología como herramienta</div>
+        <div class="tend-sub">La IA reformula procesos: selección, evaluación, formación, planificación.</div>
+      </div>
+      <div class="tend-arrow">↗</div>
+    </div>
+  </div>
+
+
+  <!-- Upskilling target areas -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:1.8rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">¿Hacia dónde dirigir el Upskilling y el Reskilling?</h3>
+    <p style="margin-bottom:0">Las cinco competencias tecnológicas con mayor demanda según el Foro Económico Mundial. El porcentaje indica el nivel de relevancia futura.</p>
+
+    <div class="up-grid reveal">
+      <div class="up-card">
+        <div class="up-pct">89%</div>
+        <div class="up-name">Big Data</div>
+        <div class="up-roles">Desarrollador de software · Administrador de bases de datos · Ingeniero en sistemas computacionales</div>
+      </div>
+      <div class="up-card">
+        <div class="up-pct">80%</div>
+        <div class="up-name">Internet de las Cosas</div>
+        <div class="up-roles">Desarrollador de software · Ingeniero en sistemas computacionales · Gestor de marketing</div>
+      </div>
+      <div class="up-card">
+        <div class="up-pct">76%</div>
+        <div class="up-name">Mercados App y Web</div>
+        <div class="up-roles">Gestor de marketing · Analista de mercados · Representante de ventas</div>
+      </div>
+      <div class="up-card">
+        <div class="up-pct">75%</div>
+        <div class="up-name">Machine Learning</div>
+        <div class="up-roles">Desarrollador de software · Investigador en computación · Investigador médico</div>
+      </div>
+      <div class="up-card">
+        <div class="up-pct">71%</div>
+        <div class="up-name">Cloud Computing</div>
+        <div class="up-roles">Desarrollador de software · Ingeniero en sistemas computacionales · Administrador de bases de datos</div>
+      </div>
+    </div>
+    <p class="up-source">Fuente: Foro Económico Mundial</p>
+  </div>
+
+
+  <!-- Beneficios -->
+  <div style="margin-top:5rem">
+    <h3 class="display" style="font-size:1.8rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.02em">Beneficios del Upskilling y del Reskilling.</h3>
+    <p style="margin-bottom:0">Cinco razones de peso para invertir en el desarrollo continuo de las plantillas.</p>
+
+    <div class="ben-grid reveal">
+      <div class="ben-card">
+        <svg class="ben-icon" viewBox="0 0 24 24" fill="none" stroke="#2E6FB8" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+        <h4 class="ben-title">Competitiva</h4>
+        <p class="ben-desc">Se combate la brecha digital desde dentro de la organización.</p>
+      </div>
+      <div class="ben-card">
+        <svg class="ben-icon" viewBox="0 0 24 24" fill="none" stroke="#C49A00" stroke-width="2"><path d="M13 2L3 14h7l-2 8 10-12h-7l2-8z"/></svg>
+        <h4 class="ben-title">Agilidad</h4>
+        <p class="ben-desc">Reduce procesos de selección y adaptación → ahorro económico.</p>
+      </div>
+      <div class="ben-card">
+        <svg class="ben-icon" viewBox="0 0 24 24" fill="none" stroke="#7B4FB5" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <h4 class="ben-title">Fidelización</h4>
+        <p class="ben-desc">Los empleados notan que la empresa invierte en ellos y en su desarrollo.</p>
+      </div>
+      <div class="ben-card">
+        <svg class="ben-icon" viewBox="0 0 24 24" fill="none" stroke="#E8542B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+        <h4 class="ben-title">Imagen de marca</h4>
+        <p class="ben-desc">Formación a empleados = reputación corporativa. Atrae mejor talento.</p>
+      </div>
+      <div class="ben-card">
+        <svg class="ben-icon" viewBox="0 0 24 24" fill="none" stroke="#3F8C2E" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
+        <h4 class="ben-title">ODS</h4>
+        <p class="ben-desc">Cumplimiento de los Objetivos de Desarrollo Sostenible:
+          <ul>
+            <li>Trabajo decente y crecimiento económico</li>
+            <li>Industria, innovación e infraestructura</li>
+            <li>Reducción de las desigualdades</li>
+          </ul>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 6: CULTURA ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">06</div>
+    <div>
+      <span class="section-kicker">Capítulo sexto · Cierre</span>
+      <h2 class="section-title">Cultura corporativa.</h2>
+    </div>
+  </div>
+  <p class="lead">La cultura es ese código invisible que une a todos los miembros de una empresa. Define cómo se hacen las cosas, qué se valora y qué se sanciona —aunque nadie lo escriba en ningún manual.</p>
+
+  <div class="cult-wrap reveal">
+    <div class="cult-head">
+      <h3>Conjunto de valores, creencias, actitudes y expectativas comunes a todos los miembros de la empresa.</h3>
+      <p>Esos valores se traducen en normas implícitas de comportamiento. La cultura es <strong style="color:var(--lime)">implícita, invisible e informal</strong>: homogeneiza conductas y refuerza el sistema de reglas y la configuración del poder.</p>
+    </div>
+
+    <div class="cult-trio">
+      <div class="cult-card">
+        <div class="cult-card-icon">C</div>
+        <h4>Creencias</h4>
+        <p>Propuestas generales sobre el funcionamiento del medio al que pertenece el grupo.</p>
+      </div>
+      <div class="cult-card">
+        <div class="cult-card-icon">V</div>
+        <h4>Valores</h4>
+        <p>Las preferencias colectivas que se imponen en el grupo y guían la toma de decisiones cotidiana.</p>
+      </div>
+      <div class="cult-card">
+        <div class="cult-card-icon">N</div>
+        <h4>Normas</h4>
+        <p>Reglas específicas de comportamiento que se aplican a todos los miembros del grupo, escritas o no.</p>
+      </div>
+    </div>
+
+    <div class="cult-foot">Fuente: Strategor (1995)</div>
+  </div>
+</section>
+
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-content">
+    <h3 class="display">Fin del Tema 01.</h3>
+    <p>Hemos recorrido el marco de referencia: desde la naturaleza de los recursos humanos en la empresa hasta los modelos teóricos, la evolución del departamento, las nuevas tendencias y el papel de la cultura. En el próximo tema entraremos en la planificación de necesidades.</p>
+    <div class="footer-mark">Dirección de    <div class="footer-mark">Dirección de Recursos Humanos · Marco de referencia</div>
+  </div>
+</footer>
+
+
+<!-- ============ SCROLL REVEAL SCRIPT ============ -->
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
